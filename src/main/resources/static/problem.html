@@ -210,6 +210,7 @@ int main() {
                 
                 currentProblem = await response.json();
                 renderProblem(currentProblem);
+                console.log(currentProblem);
                 document.title = `${currentProblem.title} - Online Judge`;
             } catch (error) {
                 console.error('Failed to load problem:', error);
@@ -229,9 +230,23 @@ int main() {
             badge.textContent = problem.difficulty;
             badge.className = `difficulty-badge ${problem.difficulty.toLowerCase()}`;
 
-            // Render description as markdown-like format
-            document.getElementById('problem-description').innerHTML = 
-                renderMarkdown(problem.description);
+             // Render description as markdown-like format, Add external button only if url exists
+            let descriptionHtml = problem.description
+                ? renderMarkdown(problem.description)
+                : `<p>This problem is hosted externally.</p>`;
+
+            if (problem.url) {
+                descriptionHtml += `
+        <div style="margin-top: 1.5rem;">
+            <button class="submit-btn"
+                onclick="window.open('${problem.url}','_blank')">
+                🔗 View Full Problem on Codeforces
+            </button>
+        </div>
+    `;
+            }
+
+            document.getElementById('problem-description').innerHTML = descriptionHtml;
 
             // Render sample test cases
             if (problem.sampleTestCases && problem.sampleTestCases.length > 0) {

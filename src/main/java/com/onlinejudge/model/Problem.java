@@ -23,17 +23,15 @@ public class Problem {
     @Column(nullable = false)
     private String title;
 
-    @Column(columnDefinition = "TEXT", nullable = false)
+    @Column(columnDefinition = "TEXT", nullable = true)
     private String description;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Difficulty difficulty;
 
-    @Column(nullable = false)
     private Integer timeLimit; // in milliseconds
 
-    @Column(nullable = false)
     private Integer memoryLimit; // in KB
 
     @Column(name = "created_at")
@@ -43,6 +41,15 @@ public class Problem {
     protected void onCreate() {
         createdAt = LocalDateTime.now();
     }
+
+    @Column(name = "external_id", unique = true)
+    private String externalId;
+
+    @Column(name = "source")
+    private String source;
+
+    @Column(name = "url")
+    private String url;
 
     public enum Difficulty {
         EASY, MEDIUM, HARD

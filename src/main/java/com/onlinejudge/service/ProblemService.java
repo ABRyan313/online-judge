@@ -38,6 +38,16 @@ public class ProblemService {
         return problemRepository.save(problem);
     }
 
+    /**
+     * Checks if a problem exists with the given external ID.
+     *
+     * @param externalId the external ID to check
+     * @return true if a problem with the given external ID exists, false otherwise
+     */
+    public boolean existsByExternalId(String externalId) {
+        return problemRepository.existsByExternalId(externalId);
+    }
+
     public TestCase addTestCase(Long problemId, TestCase testCase) {
         problemRepository.findById(problemId)
                 .orElseThrow(() -> new IllegalArgumentException("Problem not found: " + problemId));

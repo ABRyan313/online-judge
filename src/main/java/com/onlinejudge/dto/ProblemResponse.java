@@ -19,6 +19,7 @@ public class ProblemResponse {
     private Integer memoryLimit;
     private LocalDateTime createdAt;
     private List<SampleTestCase> sampleTestCases;
+    private String url;
 
     @Data
     @Builder
@@ -42,6 +43,7 @@ public class ProblemResponse {
                                 .expectedOutput(tc.getExpectedOutput())
                                 .build())
                         .toList())
+                .url(problem.getUrl())
                 .build();
     }
 }
