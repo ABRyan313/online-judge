@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CodeJudge Auth</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- simple icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #6366f1, #7c3aed);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 32px;
+            border-radius: 14px;
+            width: 360px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .primary {
+            background: #6366f1;
+            color: white;
+        }
+
+        .oauth {
+            background: #f3f4f6;
+        }
+
+        .divider {
+            margin: 18px 0;
+            font-size: 13px;
+            color: gray;
+        }
+
+        .switch {
+            margin-top: 15px;
+            font-size: 13px;
+            cursor: pointer;
+            color: #6366f1;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .error-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            margin-top: 16px;
+            padding: 14px 16px;
+
+            border-radius: 14px;
+
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+
+            color: #dc2626;
+            font-size: 14px;
+            font-weight: 500;
+
+            animation: fadeSlide .25s ease;
+        }
+
+        .error-box.hidden {
+            display: none;
+        }
+
+        .error-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 id="title">Login</h2>
+
+    <!-- username only for register -->
+    <input type="text" id="username" placeholder="Username" class="hidden">
+
+    <input type="text" id="identifier" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button class="primary" onclick="submitAuth()">
+        <i data-lucide="log-in"></i>
+        <span id="btnText">Login</span>
+    </button>
+
+    <div class="divider">or continue with</div>
+
+    <button class="oauth" onclick="oauth('google')">
+        <i data-lucide="chrome"></i> Google
+    </button>
+
+    <button class="oauth" onclick="oauth('github')">
+        <i data-lucide="github"></i> GitHub
+    </button>
+
+    <div class="switch" onclick="toggleMode()" id="switchText">
+        Don't have an account? Register
+    </div>
+
+    <div id="errorBox" class="error-box hidden">
+        <span class="error-icon">⚠</span>
+        <span id="errorText"></span>
+    </div>
+
+</div>
+
+<script src="/js/jwt.js"></script>
+<script src="/js/auth.js"></script>
+
+<script>
+    let isLogin = true;
+
+    function toggleMode() {
+        isLogin = !isLogin;
+
+        document.getElementById("title").innerText = isLogin ? "Login" : "Register";
+        document.getElementById("btnText").innerText = isLogin ? "Login" : "Register";
+        document.getElementById("switchText").innerText =
+            isLogin ? "Don't have an account? Register" : "Already have an account? Login";
+
+        document.getElementById("username").classList.toggle("hidden", isLogin);
+        clearError(); // optional
+    }
+
+    function showError(message) {
+        const box = document.getElementById("errorBox");
+        const text = document.getElementById("errorText");
+
+        text.innerText = message;
+        box.classList.remove("hidden");
+    }
+
+    function clearError() {
+        document.getElementById("errorBox")
+            .classList.add("hidden");
+    }
+
+    async function submitAuth() {
+        clearError();
+        const identifier = document.getElementById("identifier").value;
+        const password = document.getElementById("password").value;
+        const username = document.getElementById("username").value;
+
+        const endpoint = isLogin
+            ? "/api/auth/login"
+            : "/api/auth/register";
+
+        const payload = isLogin
+            ? { identifier, password }
+            : { email: identifier, username, password };
+
+        try {
+            const response = await fetch(endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || "Authentication failed");
+            }
+
+            const data = await response.json();
+
+            saveToken(data.token);
+            window.location.href = "/index.html";
+
+        } catch (e) {
+            showError(e.message);
+        }
+    }
+
+    function oauth(provider) {
+        window.location.href =
+            "/oauth2/authorization/" + provider + "?prompt=select_account";
+    }
+
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
