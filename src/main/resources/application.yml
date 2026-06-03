@@ -24,17 +24,32 @@ spring:
       hibernate:
         format_sql: true
 
-# ===========================================
-# Code Executor Configuration
-# ===========================================
-# Options: 'local' or 'docker'
-# - local: Runs code directly on your machine (faster, requires compilers installed)
-# - docker: Runs code in isolated containers (more secure, requires Docker)
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - email
+              - profile
+
+          github:
+            client-id: ${GITHUB_CLIENT_ID}
+            client-secret: ${GITHUB_CLIENT_SECRET}
+            scope:
+              - read:user
+              - user:email
+
+security:
+  rest:
+    jwt:
+      key: ${JWT_SECRET_KEY}
+
 executor:
   mode: local
 
-# Docker images used when executor.mode=docker
-# These will be pulled automatically if not present
 docker:
   images:
     python: python:3.9-slim
