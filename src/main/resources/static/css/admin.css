@@ -1,0 +1,693 @@
+/* ========================================
+   ADMIN THEME
+   ======================================== */
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+
+    --background: #f5f7fb;
+    --surface: #ffffff;
+
+    --text: #1f2937;
+    --text-light: #6b7280;
+
+    --border: #e5e7eb;
+
+    --shadow: 0 10px 30px rgba(0, 0, 0, .08);
+    --shadow-lg: 0 15px 40px rgba(0, 0, 0, .12);
+
+    --radius: 14px;
+}
+
+
+/* ========================================
+   GLOBAL
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+
+/* ========================================
+   ADMIN LOGIN
+   ======================================== */
+
+.login-page {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px;
+
+    background:
+            radial-gradient(
+                    circle at top left,
+                    rgba(99, 102, 241, .12),
+                    transparent 35%
+            ),
+            var(--background);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+
+    background: var(--surface);
+
+    padding: 36px;
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-lg);
+
+    border: 1px solid rgba(229, 231, 235, .8);
+
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 6px;
+}
+
+.login-container > p {
+    margin-bottom: 28px;
+
+    color: var(--text-light);
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+.login-input {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    margin-bottom: 12px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    background: white;
+
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: .2s;
+}
+
+.login-input::placeholder {
+    color: #9ca3af;
+}
+
+.login-input:focus {
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, .12);
+}
+
+.login-btn {
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 4px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.login-btn:hover {
+    background: var(--primary-dark);
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 6px 14px rgba(79, 70, 229, .2);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+.error-box {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 18px;
+
+    padding: 14px 16px;
+
+    border-radius: 10px;
+
+    background: rgba(239, 68, 68, .08);
+
+    border: 1px solid rgba(239, 68, 68, .2);
+
+    color: #dc2626;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-align: left;
+
+    animation: fadeSlide .25s ease;
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   ADMIN LAYOUT
+   ======================================== */
+
+.layout {
+    display: flex;
+
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+
+    background: #1f2937;
+
+    color: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding: 28px 20px;
+}
+
+.logo h2 {
+    margin-bottom: 4px;
+}
+
+.logo span {
+    color: #cbd5e1;
+
+    font-size: 14px;
+}
+
+.menu {
+    margin-top: 40px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.menu a {
+    text-decoration: none;
+
+    color: #cbd5e1;
+
+    padding: 12px 14px;
+
+    border-radius: 10px;
+
+    transition: .2s;
+}
+
+.menu a:hover {
+    background: #374151;
+
+    color: white;
+}
+
+.menu .active {
+    background: var(--primary);
+
+    color: white;
+}
+
+.logout-btn {
+    border: none;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    background: #374151;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: var(--danger);
+}
+
+
+/* ========================================
+   CONTENT
+   ======================================== */
+
+.content {
+    flex: 1;
+
+    padding: 40px;
+}
+
+.page-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    margin-bottom: 6px;
+}
+
+.page-header p {
+    color: var(--text-light);
+}
+
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.primary-btn {
+    border: none;
+
+    background: var(--primary);
+
+    color: white;
+
+    padding: 12px 18px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+}
+
+.secondary-btn {
+    border: none;
+
+    background: #e5e7eb;
+
+    color: #111827;
+
+    padding: 12px 18px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+
+/* ========================================
+   TOOLBAR
+   ======================================== */
+
+.toolbar {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+.toolbar input,
+.toolbar select {
+    padding: 12px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    background: white;
+
+    font-size: 14px;
+}
+
+.toolbar input {
+    flex: 1;
+}
+
+
+/* ========================================
+   TABLE
+   ======================================== */
+
+.table-card {
+    background: white;
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+th {
+    background: #f9fafb;
+
+    text-align: left;
+
+    padding: 16px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 16px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+    background: #f9fafb;
+}
+
+
+/* ========================================
+   BADGES
+   ======================================== */
+
+.badge {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.easy {
+    background: #dcfce7;
+
+    color: #166534;
+}
+
+.medium {
+    background: #fef3c7;
+
+    color: #92400e;
+}
+
+.hard {
+    background: #fee2e2;
+
+    color: #991b1b;
+}
+
+
+/* ========================================
+   ACTION BUTTONS
+   ======================================== */
+
+.action-btn {
+    border: none;
+
+    background: none;
+
+    cursor: pointer;
+
+    margin-right: 12px;
+
+    font-weight: 600;
+}
+
+.edit {
+    color: #2563eb;
+}
+
+.delete {
+    color: #dc2626;
+}
+
+
+/* ========================================
+   MODAL
+   ======================================== */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, .45);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: 650px;
+
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 28px;
+
+    box-shadow: var(--shadow);
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    width: 100%;
+
+    margin-bottom: 16px;
+
+    padding: 12px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    font-family: inherit;
+}
+
+.modal-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+}
+
+
+/* ========================================
+   NOTIFICATIONS
+   ======================================== */
+
+#notificationContainer {
+    position: fixed;
+
+    top: 24px;
+    right: 24px;
+
+    z-index: 9999;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.notification {
+    min-width: 280px;
+
+    padding: 14px 18px;
+
+    border-radius: 10px;
+
+    background: white;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    animation: notificationIn .25s ease;
+}
+
+.notification.success {
+    border-left: 4px solid var(--success);
+}
+
+.notification.error {
+    border-left: 4px solid var(--danger);
+}
+
+.notification.hide {
+    animation: notificationOut .3s ease forwards;
+}
+
+@keyframes notificationIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes notificationOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+}
+
+
+/* ========================================
+   STATES
+   ======================================== */
+
+.loading,
+.empty,
+.error {
+    text-align: center;
+
+    padding: 30px;
+}
+
+.error {
+    color: #dc2626;
+}
+
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .content {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .page-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 16px;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .login-container {
+        padding: 28px 24px;
+    }
+}

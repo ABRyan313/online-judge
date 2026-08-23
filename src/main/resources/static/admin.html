@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+          rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<div class="login-page">
+
+  <div class="login-container">
+
+    <h2>CodeJudge Admin</h2>
+
+    <p>Sign in to access the administration panel.</p>
+
+    <input
+            id="identifier"
+            class="login-input"
+            type="text"
+            placeholder="Email or Username"
+            autocomplete="username">
+
+    <input
+            id="password"
+            class="login-input"
+            type="password"
+            placeholder="Password"
+            autocomplete="current-password">
+
+    <button
+            type="button"
+            class="login-btn"
+            onclick="login()">
+      Login
+    </button>
+
+    <div id="errorContainer"></div>
+
+  </div>
+
+</div>
+
+<script src="/js/jwt.js"></script>
+
+<script>
+
+  async function login() {
+
+    hideError();
+
+    const identifier =
+            document.getElementById("identifier").value.trim();
+
+    const password =
+            document.getElementById("password").value;
+
+    try {
+
+      const response = await fetch("/api/admin/auth/login", {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          identifier,
+          password
+        })
+
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Login failed");
+      }
+
+      saveToken(data.token);
+
+      window.location.href = "/admin-dashboard";
+
+    } catch (e) {
+
+      showError(e.message);
+
+    }
+
+  }
+
+  function showError(message) {
+
+    document.getElementById("errorContainer").innerHTML =
+            `
+            <div class="error-box">
+                <span>⚠️</span>
+                <span>${message}</span>
+            </div>
+            `;
+
+  }
+
+  function hideError() {
+
+    document.getElementById("errorContainer").innerHTML = "";
+
+  }
+
+</script>
+
+</body>
+</html>

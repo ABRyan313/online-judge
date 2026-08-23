@@ -35,9 +35,10 @@ public class SecurityConfig {
         http
                 .securityMatcher(
                         "/",
-                        "/index.html",
-                        "/auth.html",
-                        "/admin-login.html",
+                        "/index",
+                        "/auth",
+                        "/admin",
+                        "/admin-dashboard",
                         "/css/**",
                         "/js/**"
                 )
@@ -78,7 +79,9 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/admin/auth/login").permitAll()
                         .requestMatchers("/api/problems/**").permitAll()
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/submissions/**").authenticated()
                         .anyRequest().authenticated()
                 )
@@ -91,29 +94,6 @@ public class SecurityConfig {
 
                 .oauth2ResourceServer(oauth2 ->
                         oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter()))
-                );
-
-        return http.build();
-    }
-
-    @Bean @Order(4)
-    public SecurityFilterChain adminSecurity(HttpSecurity http) throws Exception {
-        http
-                .securityMatcher("/admin/**")
-
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/admin-login.html").permitAll()
-                        .anyRequest().hasRole("ADMIN")
-                )
-
-                .formLogin(form -> form
-                        .loginPage("/admin-login.html")
-                        .defaultSuccessUrl("/admin/dashboard", true)
-                )
-
-                .logout(logout -> logout
-                        .logoutUrl("/admin/logout")
-                        .logoutSuccessUrl("/admin-login.html?logout")
                 );
 
         return http.build();
