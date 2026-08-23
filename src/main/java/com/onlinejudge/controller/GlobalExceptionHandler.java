@@ -1,6 +1,7 @@
 package com.onlinejudge.controller;
 
 import com.onlinejudge.exception.InvalidCredentialsException;
+import com.onlinejudge.exception.ProblemNotFoundException;
 import com.onlinejudge.exception.UserAlreadyExistsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -39,8 +40,16 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<Map<String, String>> handleGeneral(Exception ex) {
+    public ResponseEntity<Map<String, String>> handleGeneral(Exception e) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(Map.of("error", "Internal server error"));
+                .body(Map.of("error", "An unexpected error occurred: " + e.getMessage()));
+    }
+
+    @ExceptionHandler(ProblemNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleProblemNotFound(
+            ProblemNotFoundException ex) {
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", ex.getMessage()));
     }
 }

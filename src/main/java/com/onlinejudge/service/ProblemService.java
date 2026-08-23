@@ -1,6 +1,7 @@
 package com.onlinejudge.service;
 
 import com.onlinejudge.dto.ProblemResponse;
+import com.onlinejudge.exception.ProblemNotFoundException;
 import com.onlinejudge.model.Problem;
 import com.onlinejudge.model.TestCase;
 import com.onlinejudge.repository.ProblemRepository;
@@ -36,6 +37,30 @@ public class ProblemService {
 
     public Problem createProblem(Problem problem) {
         return problemRepository.save(problem);
+    }
+
+    public Problem updateProblem(Long id, Problem updatedProblem) {
+
+        Problem existingProblem = problemRepository.findById(id)
+                .orElseThrow(() ->
+                        new ProblemNotFoundException("Problem not found with id: " + id));
+
+        existingProblem.setTitle(updatedProblem.getTitle());
+        existingProblem.setDescription(updatedProblem.getDescription());
+        existingProblem.setDifficulty(updatedProblem.getDifficulty());
+        existingProblem.setTimeLimit(updatedProblem.getTimeLimit());
+        existingProblem.setMemoryLimit(updatedProblem.getMemoryLimit());
+
+        return problemRepository.save(existingProblem);
+    }
+
+    public void deleteProblem(Long id) {
+
+        Problem problem = problemRepository.findById(id)
+                .orElseThrow(() ->
+                        new ProblemNotFoundException("Problem not found with id: " + id));
+
+        problemRepository.delete(problem);
     }
 
     public TestCase addTestCase(Long problemId, TestCase testCase) {

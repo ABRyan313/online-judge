@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Judge Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>Online Judge</h2>
+            <span>Admin Panel</span>
+        </div>
+
+        <nav class="menu">
+            <a href="#" class="active">
+                Problems
+            </a>
+
+            <a href="#">
+                Test Cases
+            </a>
+
+            <a href="#">
+                Users
+            </a>
+
+            <a href="#">
+                Submissions
+            </a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">
+            Logout
+        </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <!-- Header -->
+        <header class="page-header">
+
+            <div>
+                <h1>Problems</h1>
+                <p>Manage programming problems</p>
+            </div>
+
+            <button
+                    id="newProblemBtn"
+                    class="primary-btn">
+                + New Problem
+            </button>
+
+        </header>
+
+        <!-- Filters -->
+        <section class="toolbar">
+
+            <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Search by title...">
+
+            <select id="difficultyFilter">
+
+                <option value="">All Difficulties</option>
+
+                <option value="EASY">
+                    Easy
+                </option>
+
+                <option value="MEDIUM">
+                    Medium
+                </option>
+
+                <option value="HARD">
+                    Hard
+                </option>
+
+            </select>
+
+        </section>
+
+        <!-- Problems Table -->
+        <section class="table-card">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Title</th>
+
+                    <th>Difficulty</th>
+
+                    <th>Time (ms)</th>
+
+                    <th>Memory (KB)</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="problemTableBody">
+
+                <!-- Filled by problem.js -->
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Create / Edit Modal -->
+
+<div id="problemModal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <h2 id="modalTitle">
+            Create Problem
+        </h2>
+
+        <input
+                id="title"
+                type="text"
+                placeholder="Title">
+
+        <textarea
+                id="description"
+                rows="8"
+                placeholder="Problem Description"></textarea>
+
+        <select id="difficulty">
+
+            <option value="EASY">
+                Easy
+            </option>
+
+            <option value="MEDIUM">
+                Medium
+            </option>
+
+            <option value="HARD">
+                Hard
+            </option>
+
+        </select>
+
+        <input
+                id="timeLimit"
+                type="number"
+                placeholder="Time Limit (min)">
+
+        <input
+                id="memoryLimit"
+                type="number"
+                placeholder="Memory Limit (KB)">
+
+        <div class="modal-actions">
+
+            <button
+                    id="cancelBtn"
+                    class="secondary-btn">
+                Cancel
+            </button>
+
+            <button
+                    id="saveBtn"
+                    class="primary-btn">
+                Save
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/js/jwt.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/guard.js"></script>
+<script src="/js/admin-guard.js"></script>
+<script src="/js/problem.js"></script>
+
+</body>
+</html>
