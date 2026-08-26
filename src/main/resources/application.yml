@@ -1,28 +1,9 @@
-server:
-  port: 8081
-
 spring:
   application:
     name: online-judge
 
-  datasource:
-    url: jdbc:h2:mem:onlinejudge
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
-
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
-
-  jpa:
-    hibernate:
-      ddl-auto: create-drop
-    show-sql: false
-    properties:
-      hibernate:
-        format_sql: true
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
 
   security:
     oauth2:
@@ -47,8 +28,11 @@ security:
     jwt:
       key: ${JWT_SECRET_KEY}
 
-executor:
-  mode: local
+app:
+  admin:
+    email: ${ADMIN_EMAIL}
+    username: ${ADMIN_USERNAME}
+    password: ${ADMIN_PASSWORD}
 
 docker:
   images:
