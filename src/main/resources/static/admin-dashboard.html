@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Judge Admin</title>
+    <title>Admin</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,11 +59,22 @@
                 <p>Manage programming problems</p>
             </div>
 
-            <button
-                    id="newProblemBtn"
-                    class="primary-btn">
-                + New Problem
-            </button>
+            <div class="header-actions">
+                <button
+                        id="homeBtn"
+                        class="secondary-btn"
+                        type="button"
+                        onclick="goHome()">
+                    Home
+                </button>
+
+                <button
+                        id="newProblemBtn"
+                        class="primary-btn"
+                        type="button">
+                    + New Problem
+                </button>
+            </div>
 
         </header>
 
