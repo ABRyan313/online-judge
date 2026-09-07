@@ -13,6 +13,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller responsible for administrator authentication.
+ *
+ * <p>Provides endpoints for administrators to authenticate using their
+ * credentials and obtain a JWT authentication token.</p>
+ */
 @Tag(name = "Admin Authentication", description = "Authentication APIs for administrators")
 @RestController
 @RequestMapping("/api/admin/auth")

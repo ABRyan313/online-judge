@@ -12,6 +12,14 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Provides user the problem list and problem details.
+ * including the visible test cases for each problem.
+ *
+ * <p>Opening any individual problem for solving is protected by the application's
+ *  and require the {@code ROLE_USER} authority.</p>
+ */
+
 @Tag(name = "Problem Resource", description = "API for managing Problem")
 @RestController
 @RequestMapping("/api/problems")

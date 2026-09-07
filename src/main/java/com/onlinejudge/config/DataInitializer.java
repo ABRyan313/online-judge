@@ -352,3 +352,4 @@ public class DataInitializer implements CommandLineRunner {
         log.info("Initialized {} sample problems", problemRepository.count());
     }
 }
+

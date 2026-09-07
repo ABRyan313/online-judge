@@ -21,6 +21,20 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
+/**
+ * Configures application security for public pages, OAuth2 authentication,
+ * and protected REST API endpoints.
+ *
+ * <p>The application uses JWT-based authentication for API requests.
+ * Public pages and authentication endpoints are accessible without
+ * authentication, while administrative API endpoints require the
+ * {@code ROLE_ADMIN} authority and submission endpoints require an
+ * authenticated user.</p>
+ *
+ * <p>OAuth2 authentication is supported through the configured
+ * {@link CustomOAuth2UserService}, with a JWT generated after successful
+ * OAuth2 authentication.</p>
+ */
 
 @EnableWebSecurity
 @RequiredArgsConstructor
@@ -30,6 +44,14 @@ public class SecurityConfig {
     private final JwtTokenService jwtTokenService;
     private final CustomOAuth2UserService oAuth2UserService;
 
+    /**
+     * Configures the security filter chain for publicly accessible pages
+     * and static resources.
+     *
+     * @param http the HTTP security configuration
+     * @return the configured public security filter chain
+     * @throws Exception if the security configuration cannot be built
+     */
     @Bean @Order(1)
     public SecurityFilterChain publicSecurity(HttpSecurity http) throws Exception {
         http
@@ -48,6 +70,14 @@ public class SecurityConfig {
         return http.build();
     }
 
+    /**
+     * Configures OAuth2 login endpoints and generates a JWT after
+     * successful OAuth2 authentication.
+     *
+     * @param http the HTTP security configuration
+     * @return the configured OAuth2 security filter chain
+     * @throws Exception if the security configuration cannot be built
+     */
     @Bean @Order(2)
     public SecurityFilterChain oauth2Security(HttpSecurity http) throws Exception {
         http
@@ -67,6 +97,19 @@ public class SecurityConfig {
         return http.build();
     }
 
+    /**
+     * Configures security for REST API endpoints using stateless JWT
+     * authentication and role-based authorization.
+     *
+     * <p>Authentication endpoints and problem retrieval endpoints are
+     * publicly accessible. Administrative endpoints require
+     * {@code ROLE_ADMIN}, while submission endpoints require an
+     * authenticated user.</p>
+     *
+     * @param http the HTTP security configuration
+     * @return the configured API security filter chain
+     * @throws Exception if the security configuration cannot be built
+     */
     @Bean @Order(3)
     public SecurityFilterChain apiSecurity(HttpSecurity http) throws Exception {
         http
@@ -100,9 +143,12 @@ public class SecurityConfig {
     }
 
 
-    // =========================
-    // JWT ROLE CONVERTER
-    // =========================
+    /**
+     * Configures the JWT authority converter to extract roles from the
+     * {@code scope} claim without adding an authority prefix.
+     *
+     * @return the configured JWT authentication converter
+     */
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
 
@@ -116,6 +162,11 @@ public class SecurityConfig {
         return jwtConverter;
     }
 
+    /**
+     * Creates the password encoder used to securely hash user passwords.
+     *
+     * @return a BCrypt password encoder configured with a strength of 10
+     */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder(10);
@@ -125,6 +176,14 @@ public class SecurityConfig {
     // ADMIN AUTH MANAGER
     // =========================
 
+    /**
+     * Creates the authentication manager used to authenticate users
+     * against the application's {@link UserDetailsService}.
+     *
+     * @param authUserDetailsService the service used to load user details
+     * @param passwordEncoder the password encoder used to verify passwords
+     * @return the configured authentication manager
+     */
     @Bean
     public AuthenticationManager authManager(UserDetailsService authUserDetailsService,
                                              PasswordEncoder passwordEncoder) {

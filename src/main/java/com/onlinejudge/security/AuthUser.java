@@ -8,7 +8,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.List;
 
-
 @RequiredArgsConstructor
 public class AuthUser implements UserDetails {
 

@@ -17,6 +17,15 @@ import java.util.Map;
 
 import static com.onlinejudge.security.Role.ROLE_USER;
 
+/**
+ * Custom OAuth2 user service responsible for loading authenticated users
+ * from external OAuth2 providers and associating them with local user
+ * accounts.
+ *
+ * <p>If an OAuth2 user does not already exist, a new user account with
+ * {@code ROLE_USER} is created using the user's email and OAuth2 provider.</p>
+ */
+
 @Service
 @RequiredArgsConstructor
 public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequest, OAuth2User> {

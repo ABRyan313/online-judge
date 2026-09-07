@@ -475,6 +475,10 @@ async function deleteProblem(id) {
     }
 }
 
+function goHome() {
+    window.location.href = "/";
+}
+
 
 // ============================================================
 // LOGOUT

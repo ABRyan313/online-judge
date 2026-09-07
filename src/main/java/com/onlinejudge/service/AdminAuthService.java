@@ -12,6 +12,11 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
 
+/**
+ * Service responsible for authenticating administrative users and
+ * generating JWT tokens for successfully authenticated administrators.
+ */
+
 @Service
 @RequiredArgsConstructor
 public class AdminAuthService {

@@ -13,6 +13,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller responsible for user authentication operations,
+ * including registration and login.
+ *
+ * <p>All endpoints in this controller are mapped under
+ * {@code /api/auth}.</p>
+ */
 
 @RestController
 @RequestMapping("/api/auth")

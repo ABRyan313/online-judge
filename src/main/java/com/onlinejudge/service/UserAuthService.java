@@ -20,6 +20,11 @@ import org.springframework.stereotype.Service;
 
 import static com.onlinejudge.security.Role.ROLE_USER;
 
+/**
+ * Service responsible for user registration and authentication using
+ * local credentials, and for generating JWT-based authentication responses.
+ */
+
 @Service
 @RequiredArgsConstructor
 public class UserAuthService {
@@ -29,6 +34,17 @@ public class UserAuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtTokenService jwtTokenService;
 
+    /**
+     * Registers a new local user account and generates an authentication
+     * response for the newly registered user.
+     *
+     * @param request the registration details containing the user's email,
+     *                username, and password
+     * @return an authentication response containing a JWT token and its
+     *         expiration time
+     * @throws UserAlreadyExistsException if the email is already in use
+     *                                    or the username is already taken
+     */
     public AuthResponse register(RegisterRequest request){
 
         String email = request.email().toLowerCase().trim();
@@ -63,6 +79,19 @@ public class UserAuthService {
         return buildAuthResponse(authentication);
     }
 
+    /**
+     * Authenticates a user using their email address or username and
+     * generates a JWT-based authentication response.
+     *
+     * @param request the login details containing the user's identifier
+     *                and password
+     * @return an authentication response containing a JWT token and its
+     *         expiration time
+     * @throws InvalidCredentialsException if the user does not exist or
+     *                                    the provided credentials are invalid
+     * @throws OAuthLoginRequiredException if the account was registered
+     *                                     through an OAuth2 provider
+     */
     public AuthResponse login(LoginRequest request) {
 
         String identifier = request.identifier().toLowerCase().trim();
@@ -92,6 +121,14 @@ public class UserAuthService {
         }
     }
 
+    /**
+     * Generates a JWT token for an authenticated user and builds the
+     * corresponding authentication response.
+     *
+     * @param authentication the authenticated user's authentication details
+     * @return an authentication response containing the JWT token,
+     *         authenticated username, and token expiration time
+     */
     private AuthResponse buildAuthResponse(Authentication authentication) {
         String jwtToken = jwtTokenService.generateToken(authentication);
         Long expiresAt = jwtTokenService.extractExpirationTime(jwtToken);

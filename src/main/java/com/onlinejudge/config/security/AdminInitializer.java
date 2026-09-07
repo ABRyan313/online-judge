@@ -11,6 +11,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+/**
+ * Initializes the default administrator account when the application starts.
+ *
+ * <p>If an administrator with the configured email already exists, the
+ * initialization is skipped. Otherwise, a new administrator account is
+ * created using the credentials configured under {@code app.admin}.</p>
+ */
 @Configuration
 @RequiredArgsConstructor
 @Slf4j
