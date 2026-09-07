@@ -2,6 +2,7 @@ package com.onlinejudge.controller;
 
 import com.onlinejudge.exception.InvalidCredentialsException;
 import com.onlinejudge.exception.ProblemNotFoundException;
+import com.onlinejudge.exception.TestCaseNotFoundException;
 import com.onlinejudge.exception.UserAlreadyExistsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -48,6 +49,14 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ProblemNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleProblemNotFound(
             ProblemNotFoundException ex) {
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+    @ExceptionHandler(TestCaseNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleTestCaseNotFound(
+            TestCaseNotFoundException ex) {
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(Map.of("error", ex.getMessage()));
